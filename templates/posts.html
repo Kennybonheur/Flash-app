@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Posts — SocialDB{% endblock %}
+{% block page_title %}Posts{% endblock %}
+
+{% block content %}
+<!-- ADD POST FORM -->
+<div class="card">
+  <div class="card-header">
+    <h2>New Post</h2>
+  </div>
+  <form action="{{ url_for('add_post') }}" method="POST" class="inline-form flex-wrap">
+    <select name="user_id" class="input" required>
+      <option value="" disabled selected>Select user…</option>
+      {% for u in all_users %}
+      <option value="{{ u[0] }}">{{ u[1] }} (ID: {{ u[0] }})</option>
+      {% endfor %}
+    </select>
+    <input type="text" name="text" placeholder="Post content…" class="input input--wide" required>
+    <input type="number" name="likes" placeholder="Likes (0)" class="input input--sm" min="0" value="0">
+    <button type="submit" class="btn btn--primary">Publish Post</button>
+  </form>
+</div>
+
+<!-- POSTS TABLE -->
+<div class="card mt">
+  <div class="card-header">
+    <h2>All Posts <span class="badge">{{ posts|length }}</span></h2>
+  </div>
+
+  {% if posts %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#ID</th>
+        <th>Author</th>
+        <th>Content</th>
+        <th>♥ Likes</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in posts %}
+      <tr>
+        <td><span class="id-badge">{{ p[0] }}</span></td>
+        <td>{{ p[1] }}</td>
+        <td class="post-text">{{ p[2] }}</td>
+        <td><span class="likes-badge">{{ p[3] }}</span></td>
+        <td>
+          <form action="{{ url_for('delete_post', post_id=p[0]) }}" method="GET" class="inline"
+                onsubmit="return confirm('Delete this post?')">
+            <button type="submit" class="btn btn--sm btn--danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No posts yet. Publish one above!</div>
+  {% endif %}
+</div>
+{% endblock %}

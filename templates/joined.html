@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Joined View — SocialDB{% endblock %}
+{% block page_title %}Joined View{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <h2>Users ✕ Profiles ✕ Posts <span class="badge">{{ rows|length }} rows</span></h2>
+    <p class="card-subtitle">SQL: <code>users LEFT JOIN profiles LEFT JOIN posts</code></p>
+  </div>
+
+  {% if rows %}
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>City</th>
+          <th>Post Content</th>
+          <th>♥ Likes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td><span class="id-badge">{{ r[0] }}</span></td>
+          <td><strong>{{ r[1] }}</strong></td>
+          <td>{{ r[2] if r[2] else '—' }}</td>
+          <td>{{ r[3] if r[3] else '—' }}</td>
+          <td class="post-text">{{ r[4] if r[4] else '<em class="muted">No posts</em>' }}</td>
+          <td>
+            {% if r[5] is not none %}
+              <span class="likes-badge">{{ r[5] }}</span>
+            {% else %}
+              <span class="muted">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state">No data found. Add users, profiles and posts first.</div>
+  {% endif %}
+</div>
+{% endblock %}

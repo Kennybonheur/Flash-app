@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Social DB Manager{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">SocialDB</span>
+    </div>
+    <nav class="nav">
+      <a href="{{ url_for('home') }}" class="nav-link {% if request.endpoint == 'home' %}active{% endif %}">
+        <span class="nav-icon">⬡</span> Dashboard
+      </a>
+      <a href="{{ url_for('users') }}" class="nav-link {% if request.endpoint in ['users','add_user','update_user','delete_user'] %}active{% endif %}">
+        <span class="nav-icon">◉</span> Users
+      </a>
+      <a href="{{ url_for('profiles') }}" class="nav-link {% if request.endpoint in ['profiles','add_profile','delete_profile'] %}active{% endif %}">
+        <span class="nav-icon">◈</span> Profiles
+      </a>
+      <a href="{{ url_for('posts') }}" class="nav-link {% if request.endpoint in ['posts','add_post','delete_post'] %}active{% endif %}">
+        <span class="nav-icon">◧</span> Posts
+      </a>
+      <a href="{{ url_for('joined') }}" class="nav-link {% if request.endpoint == 'joined' %}active{% endif %}">
+        <span class="nav-icon">⬢</span> Joined View
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="db-badge">● MySQL</span>
+      <span class="db-name">social_media</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash flash--{{ category }}">
+              <span>{{ '✓' if category == 'success' else '✕' }}</span> {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

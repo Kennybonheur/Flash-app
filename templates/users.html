@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Users — SocialDB{% endblock %}
+{% block page_title %}Users{% endblock %}
+
+{% block content %}
+<!-- ADD USER FORM -->
+<div class="card">
+  <div class="card-header">
+    <h2>Add New User</h2>
+  </div>
+  <form action="{{ url_for('add_user') }}" method="POST" class="inline-form">
+    <input type="text" name="name" placeholder="Full name…" class="input" required>
+    <button type="submit" class="btn btn--primary">+ Add User</button>
+  </form>
+</div>
+
+<!-- USERS TABLE -->
+<div class="card mt">
+  <div class="card-header">
+    <h2>All Users <span class="badge">{{ users|length }}</span></h2>
+  </div>
+
+  {% if users %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>#ID</th>
+        <th>Name</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+      <tr>
+        <td><span class="id-badge">{{ user[0] }}</span></td>
+        <td class="name-cell">
+          <span class="display-name" id="name-{{ user[0] }}">{{ user[1] }}</span>
+          <input type="text" class="input input--inline hidden" id="edit-{{ user[0] }}" value="{{ user[1] }}">
+        </td>
+        <td class="actions-cell">
+          <!-- Edit button shows inline input -->
+          <button class="btn btn--sm btn--ghost" onclick="toggleEdit({{ user[0] }})">Edit</button>
+
+          <!-- Save form (hidden until edit mode) -->
+          <form action="{{ url_for('update_user', user_id=user[0]) }}" method="POST" class="inline hidden" id="save-form-{{ user[0] }}">
+            <input type="hidden" name="name" id="save-name-{{ user[0] }}">
+            <button type="submit" class="btn btn--sm btn--success" onclick="syncName({{ user[0] }})">Save</button>
+            <button type="button" class="btn btn--sm btn--ghost" onclick="cancelEdit({{ user[0] }})">Cancel</button>
+          </form>
+
+          <!-- Delete -->
+          <form action="{{ url_for('delete_user', user_id=user[0]) }}" method="GET" class="inline" onsubmit="return confirm('Delete user {{ user[1] }}? This will also remove their profile and posts.')">
+            <button type="submit" class="btn btn--sm btn--danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No users yet. Add one above!</div>
+  {% endif %}
+</div>
+{% endblock %}

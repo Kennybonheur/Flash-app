@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SocialDB{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">◉</div>
+    <div class="stat-value">{{ user_count }}</div>
+    <div class="stat-label">Users</div>
+    <a href="{{ url_for('users') }}" class="stat-link">Manage →</a>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">◈</div>
+    <div class="stat-value">{{ profile_count }}</div>
+    <div class="stat-label">Profiles</div>
+    <a href="{{ url_for('profiles') }}" class="stat-link">Manage →</a>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">◧</div>
+    <div class="stat-value">{{ post_count }}</div>
+    <div class="stat-label">Posts</div>
+    <a href="{{ url_for('posts') }}" class="stat-link">Manage →</a>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-icon">♥</div>
+    <div class="stat-value">{{ total_likes }}</div>
+    <div class="stat-label">Total Likes</div>
+    <a href="{{ url_for('joined') }}" class="stat-link">View All →</a>
+  </div>
+</div>
+
+<div class="welcome-block">
+  <h2>Social Media Database Manager</h2>
+  <p>Manage your <strong>users</strong>, <strong>profiles</strong>, and <strong>posts</strong> — all connected to your MySQL <code>social_media</code> database. Use the sidebar to navigate between tables, or click "Joined View" to see all data merged via SQL JOINs.</p>
+  <div class="quick-links">
+    <a href="{{ url_for('users') }}" class="btn btn--primary">+ Add User</a>
+    <a href="{{ url_for('joined') }}" class="btn btn--ghost">View Joined Data</a>
+  </div>
+</div>
+{% endblock %}
